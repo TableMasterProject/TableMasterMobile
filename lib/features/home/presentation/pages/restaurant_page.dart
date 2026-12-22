@@ -21,6 +21,7 @@ import 'package:table_master_mobile/features/restaurant/data/models/restaurant_o
 import 'package:table_master_mobile/features/restaurant/domain/repositories/restaurant_repository.dart';
 import 'package:table_master_mobile/features/restaurant/presentation/controllers/restaurant_controller.dart';
 import 'package:table_master_mobile/features/restaurant/presentation/restaurant_setup_flow.dart';
+import 'package:table_master_mobile/features/restaurant/presentation/widgets/new_reservation_snack_bar.dart';
 import 'package:table_master_mobile/features/restaurant/presentation/widgets/service_board.dart';
 import 'package:table_master_mobile/features/restaurant/presentation/widgets/table_inspection_panel.dart';
 import 'package:table_master_mobile/features/review/presentation/pages/restaurant_reviews_page.dart';
@@ -143,21 +144,14 @@ class _RestaurantPageState extends State<RestaurantPage> {
     if (!mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: const Text("Nouvelle demande de réservation !"),
-        backgroundColor: Colors.green,
-        behavior: SnackBarBehavior.floating,
-        action: SnackBarAction(
-          label: "Voir",
-          textColor: Colors.white,
-          onPressed: () {
-            if (widget.onOpenService != null) {
-              widget.onOpenService!();
-            } else {
-              _controller.selectView(1);
-            }
-          },
-        ),
+      newReservationSnackBar(
+        onView: () {
+          if (widget.onOpenService != null) {
+            widget.onOpenService!();
+          } else {
+            _controller.selectView(1);
+          }
+        },
       ),
     );
   }

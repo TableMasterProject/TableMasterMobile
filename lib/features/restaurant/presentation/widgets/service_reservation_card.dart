@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:table_master_mobile/core/errors/app_exception.dart';
 import 'package:table_master_mobile/features/reservation/data/models/reservation_in.dart';
 import 'package:table_master_mobile/features/reservation/data/models/reservation_out.dart';
 
@@ -50,11 +51,21 @@ class _ServiceReservationCardState extends State<ServiceReservationCard> {
     setState(() => _busy = true);
     try {
       await widget.onStatusUpdate(status);
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Action impossible. Réessayez.')),
-        );
+        // Le refus doit être lisible tout de suite, même si une autre
+        // notification est déjà affichée ou en attente.
+        ScaffoldMessenger.of(context)
+          ..clearSnackBars()
+          ..showSnackBar(
+            SnackBar(
+              content: Text(
+                error is AppException
+                    ? error.message
+                    : 'Action impossible. Réessayez.',
+              ),
+            ),
+          );
       }
     } finally {
       if (mounted) setState(() => _busy = false);

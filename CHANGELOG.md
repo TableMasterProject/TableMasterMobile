@@ -3,6 +3,37 @@
 Les releases Android et web sont reliées à un commit, un run CI et une release
 Sentry. Les anomalies corrigées doivent référencer leur issue dans le dépôt API.
 
+## [Non publié]
+
+### Corrigé
+
+- Écran Service : une validation refusée affiche la raison donnée par le serveur
+  (par exemple un conflit de table) au lieu de « Action impossible ».
+- Écran Service : l'annonce « Nouvelle demande de réservation ! » disparaît
+  seule et ne masque plus les messages d'erreur.
+
+## [1.0.2+72] - 2026-11-20
+
+Entrée rédigée a posteriori le 22/12/2026 à partir de l'historique Git. Elle
+regroupe les versions publiées depuis la `1.0.2+48` (`+51` à `+72`).
+
+### Ajouté
+
+- Nouvelle interface, palette claire et sombre accessible, nouveau logo.
+- Écran Service du restaurateur : demandes, confirmations et plan de salle.
+- Suivi des réservations client et historique daté.
+
+### Modifié
+
+- Découverte des restaurants : liste et carte séparées.
+- Parcours de réservation avec proposition automatique d'une table adaptée.
+- Migration des domaines de production.
+
+### Corrigé
+
+- Temps réel perdu après une reconnexion.
+- Build Android de la CI fixé sur Java 21.
+
 ## [1.0.2+48] - 2026-08-09
 
 ### Ajouté
@@ -30,5 +61,6 @@ Sentry. Les anomalies corrigées doivent référencer leur issue dans le dépôt
 
 - Sentry Flutter, navigation instrumentée, builds web/APK et GitHub Releases.
 
+[1.0.2+72]: https://github.com/TableMasterProject/TableMasterMobile/releases/tag/mobile-v1.0.2%2B72
 [1.0.2+48]: https://github.com/TableMasterProject/TableMasterMobile/releases/tag/mobile-v1.0.2%2B48
 [1.0.1]: https://github.com/TableMasterProject/TableMasterMobile/commit/319bf2019d58aa2a40330238d3ce22c85cb55c9f
